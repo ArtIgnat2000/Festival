@@ -58,9 +58,11 @@
   <section class="slide" id="s-map" data-title="Карта фестивалей">
     <div class="map-layout">
       <div>
-        <p class="eyebrow">Карта</p>
+        <p class="eyebrow">Интерактивный атлас</p>
         <h2>Фестивали мира</h2>
-        <p class="globe-hint">Вращайте глобус и выбирайте фестиваль.</p>
+        <p class="globe-hint">Выберите направление и нажмите на точку глобуса, чтобы открыть открытки.</p>
+        <div class="globe-filters" id="mapFilters" role="group" aria-label="Фильтр по направлениям"></div>
+        <p class="mono-note globe-count" id="mapCount"></p>
         <div class="globe-legend" id="globeLegend"></div>
       </div>
       <div class="globe-panel">
@@ -111,6 +113,59 @@
   <button class="control" id="fullscreenBtn" aria-label="Полноэкранный режим" title="Полный экран (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
 </nav>
 
+<div id="regionMapModal" class="globe-modal" role="dialog" aria-modal="true" aria-labelledby="regionMapTitle" hidden>
+  <div class="globe-dialog">
+    <button id="closeRegionMap" class="modal-close" type="button" aria-label="Закрыть глобус" title="Закрыть (Esc)">×</button>
+    <p class="eyebrow" id="regionMapEyebrow">Место на глобусе</p>
+    <h2 id="regionMapTitle">Фестивали мира</h2>
+    <div class="globe-filters" id="modalFilters" role="group" aria-label="Фильтр по направлениям"></div>
+    <div class="globe-stage globe-stage-modal" data-globe="modal" aria-label="Интерактивный глобус с фестивалями мира">
+      <div class="globe-canvas" aria-hidden="true"></div>
+      <div class="globe-labels"></div>
+      <div class="globe-controls" role="group" aria-label="Управление глобусом">
+        <button type="button" data-globe-action="zoom-in" aria-label="Приблизить глобус" title="Приблизить">+</button>
+        <button type="button" data-globe-action="zoom-out" aria-label="Отдалить глобус" title="Отдалить">−</button>
+        <button type="button" data-globe-action="reset" aria-label="Вернуть вид" title="Вернуть вид">↻</button>
+      </div>
+      <div class="globe-status" aria-live="polite">Загрузка глобуса…</div>
+    </div>
+    <div class="globe-legend globe-modal-legend" id="modalGlobeLegend"></div>
+    <div class="globe-dialog-footer">
+      <p class="map-note" id="regionMapNote">Вращайте глобус и нажмите на точку, чтобы открыть открытки.</p>
+      <p class="mono-note" id="modalCount">Текстура: NASA Blue Marble</p>
+    </div>
+  </div>
+</div>
+
+<div id="festivalViewer" class="viewer-modal" role="dialog" aria-modal="true" aria-labelledby="viewerTitle" hidden>
+  <div class="viewer-dialog">
+    <button id="closeViewer" class="modal-close" type="button" aria-label="Закрыть открытку" title="Закрыть (Esc)">×</button>
+    <div class="viewer-meta">
+      <span class="viewer-place" id="viewerPlace"></span>
+      <span class="viewer-cat" id="viewerCategory"></span>
+      <span class="viewer-season mono-note" id="viewerSeason"></span>
+      <span class="viewer-counter mono-note" id="viewerCounter" hidden></span>
+    </div>
+    <div class="viewer-stage">
+      <button id="viewerPrev" class="viewer-nav viewer-prev" type="button" aria-label="Предыдущий фестиваль в этой точке" title="Предыдущий (←)">‹</button>
+      <figure class="viewer-figure">
+        <img id="viewerImage" src="" alt="">
+      </figure>
+      <button id="viewerNext" class="viewer-nav viewer-next" type="button" aria-label="Следующий фестиваль в этой точке" title="Следующий (→)">›</button>
+    </div>
+    <div class="viewer-dots" id="viewerDots" hidden></div>
+    <div class="viewer-copy">
+      <h2 id="viewerTitle"></h2>
+      <p class="viewer-hook" id="viewerHook"></p>
+      <p class="viewer-fact" id="viewerFact"></p>
+    </div>
+    <div class="viewer-footer">
+      <button id="viewerShowAll" class="viewer-secondary" type="button" hidden></button>
+      <button id="viewerOpenSlide" class="viewer-primary" type="button" hidden>Открыть в презентации →</button>
+    </div>
+  </div>
+</div>
+
 <script>
 <!--DATA-->
 </script>
@@ -134,8 +189,7 @@ window.__EARTH_TEXTURE__ = "<!--EARTH-->";
         window.dispatchEvent(new Event("three:ready"));
       }).catch(function (err) {
         console.error("Three.js не загрузился", err);
-        var st = document.querySelector(".globe-status");
-        if (st) st.textContent = "Глобус недоступен офлайн";
+        document.querySelectorAll(".globe-status").forEach(function (st) { st.textContent = "Глобус недоступен офлайн"; });
       });
     } catch (err) { console.error(err); }
   }
