@@ -1,0 +1,135 @@
+/* Сказочный атлас: бумага, чернила и спокойные золотые детали. */
+:root {
+  color-scheme: light;
+  --paper: #f8f5ed;
+  --ink: #20344b;
+  --muted: #536577;
+  --gold: #aa7a31;
+  --line: #d8d3c6;
+  --font-display: "Unbounded", "Manrope", sans-serif;
+  --font-text: "Manrope", "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
+body { font-family: var(--font-text); overflow: hidden; }
+h1, h2, p, figure { margin: 0; }
+button { font: inherit; color: inherit; }
+button:focus-visible { outline: 3px solid #567ca0; outline-offset: 3px; }
+h1, h2 { font-family: var(--font-display); font-weight: 700; line-height: 1.14; letter-spacing: -.035em; overflow-wrap: anywhere; }
+h2 { font-size: clamp(30px, 3.5vw, 48px); }
+.eyebrow { margin-bottom: 10px; color: #805e28; font: 700 12px var(--font-mono); letter-spacing: .11em; text-transform: uppercase; }
+
+/* Тихая навигация, доступная с клавиатуры и для учителя. */
+.top { position: fixed; inset: 0 0 auto; z-index: 20; height: 58px; display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(20px, 4vw, 56px); background: #f8f5edf5; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font: 700 13px var(--font-display); }
+.brand-mark { width: 9px; height: 9px; border-radius: 50%; background: var(--gold); }
+.dots { display: flex; gap: 11px; align-items: center; }
+.dot { width: 9px; height: 9px; border: 0; padding: 0; border-radius: 50%; background: #b9c2c4; cursor: pointer; }
+.dot.active { background: #a57630; transform: scale(1.25); }
+.progress { position: fixed; top: 58px; left: 0; right: 0; z-index: 21; height: 3px; display: flex; gap: 2px; }
+.progress i { flex: 1; background: #dfe2de; }
+.progress i.done { background: #9db0b2; }
+.progress i.now { background: #b68b48; }
+.controls { position: fixed; inset: auto 0 0; z-index: 20; height: 72px; display: flex; justify-content: center; align-items: center; gap: 12px; background: #f8f5edf5; border-top: 1px solid var(--line); }
+.control { width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #aebbbd; border-radius: 50%; background: #fffefa; cursor: pointer; }
+.control:hover { background: #e8eee9; }
+.control:disabled { opacity: .35; cursor: default; }
+.control svg { width: 21px; height: 21px; }
+.counter { min-width: 68px; text-align: center; font: 700 13px var(--font-mono); }
+.toolbar-divider { width: 1px; height: 26px; background: var(--line); }
+
+main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px, 5vw, 72px) 88px; overflow-y: auto; scrollbar-width: thin; }
+.slide { display: none; min-height: calc(100svh - 164px); }
+.slide.active { display: flex; flex-direction: column; justify-content: center; }
+
+/* Обложка */
+.cover-card, .festival-layout, .recap-layout { width: 100%; }
+.cover-card { display: flex; flex-direction: column; gap: 14px; }
+.cover-copy { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: end; }
+.cover-heading { min-width: 0; }
+.cover-label { margin-bottom: 10px; color: #805e28; font: 700 12px var(--font-mono); letter-spacing: .11em; text-transform: uppercase; }
+.cover-title { font-size: clamp(32px, 4.1vw, 58px); }
+.cover-title span { color: #a57630; }
+.cover-copy .refrain { max-width: 590px; padding-bottom: 3px; color: var(--muted); font-size: clamp(17px, 1.7vw, 22px); font-weight: 600; line-height: 1.4; }
+.cover-art, .fest-visual, .recap-visual { position: relative; width: 100%; overflow: hidden; border-radius: 16px; background: #e7e4d9; }
+.cover-art img, .fest-visual img, .recap-visual img { display: block; width: 100%; height: clamp(250px, 45vh, 520px); object-fit: cover; object-position: center; }
+.cover-age { color: var(--muted); font-size: 14px; font-weight: 600; text-align: right; }
+
+/* Знакомство — три истории и один вопрос. */
+.discovery { width: 100%; }
+.discovery h2 { max-width: 950px; }
+.discovery-scenes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 26px); margin-top: clamp(20px, 3vw, 36px); }
+.discovery-scenes figure { min-width: 0; }
+.discovery-scenes img { display: block; width: 100%; aspect-ratio: 1.18; object-fit: cover; border-radius: 14px; }
+.discovery-scenes figcaption { margin-top: 11px; font: 700 clamp(16px, 1.6vw, 21px) var(--font-display); }
+.discovery-answer { margin-top: clamp(22px, 3vw, 35px); color: #805e28; font-size: clamp(19px, 2vw, 26px); font-weight: 800; }
+
+/* Глобус и доступная легенда. */
+.map-layout { width: 100%; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
+.map-layout > div { min-width: 0; }
+.map-layout h2 { font-size: clamp(30px, 3vw, 43px); }
+.globe-hint { margin-top: 18px; max-width: 320px; color: var(--muted); font-size: clamp(17px, 1.6vw, 21px); line-height: 1.4; }
+.globe-legend { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.globe-legend .chip { padding: 8px 12px; border: 1px solid #bec9c7; border-radius: 999px; background: #fffefa; font-size: 14px; font-weight: 700; cursor: pointer; }
+.globe-legend .chip:hover { background: #e8eee9; }
+.globe-stage { position: relative; height: min(62vh, 560px); min-height: 310px; border-radius: 22px; background: radial-gradient(circle at center, #e0edf1, #f8f5ed 72%); overflow: hidden; }
+.globe-canvas, .globe-labels { position: absolute; inset: 0; }
+.globe-canvas canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.globe-canvas canvas:active { cursor: grabbing; }
+.globe-labels { pointer-events: none; }
+.globe-label { position: absolute; transform: translate(-50%, -130%); pointer-events: auto; white-space: nowrap; padding: 6px 10px; border: 1px solid #aebbbd; border-radius: 999px; background: #fffefa; font-size: 12px; font-weight: 800; cursor: pointer; }
+.globe-label:hover { background: #f0e3c7; }
+.globe-controls { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 7px; }
+.globe-controls button { width: 40px; height: 40px; border: 1px solid #aebbbd; border-radius: 50%; background: #fffefa; font-size: 20px; cursor: pointer; }
+.globe-status { position: absolute; left: 12px; bottom: 12px; padding: 7px 12px; border-radius: 8px; background: #fffefa; color: var(--ink); font-size: 13px; }
+.mono-note { color: var(--muted); font: 12px var(--font-mono); }
+
+/* Истории фестивалей — один образ и одна мысль. */
+.festival-layout { display: flex; flex-direction: column; gap: 18px; }
+.fest-copy { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: end; }
+.fest-heading { min-width: 0; }
+.fest-country { margin-bottom: 10px; color: #805e28; font: 700 12px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.fest-name { font-size: clamp(30px, 3.5vw, 48px); }
+.fest-hook { padding-bottom: 3px; color: var(--muted); font-size: clamp(19px, 2vw, 26px); font-weight: 700; line-height: 1.38; }
+.fest-visual img { height: clamp(250px, 49vh, 560px); }
+[data-festival="rio"] .fest-visual img { object-position: center 40%; }
+[data-festival="lanterns"] .fest-visual img { object-position: center 45%; }
+[data-festival="maslenitsa"] .fest-visual img { object-position: center 50%; }
+.middle-refrain { margin-top: 14px; color: var(--muted); font-size: clamp(15px, 1.35vw, 18px); font-weight: 600; line-height: 1.4; }
+
+/* Финал */
+.recap-layout { display: flex; flex-direction: column; gap: 14px; }
+.recap-heading { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 30px; align-items: end; }
+.recap-heading h2 { font-size: clamp(28px, 3vw, 42px); }
+.recap-question { color: var(--muted); font-size: clamp(19px, 2vw, 25px); font-weight: 700; line-height: 1.35; }
+.recap-visual img { height: clamp(220px, 37vh, 420px); }
+.recap-layout .refrain { color: var(--muted); font-size: clamp(15px, 1.5vw, 19px); line-height: 1.4; font-weight: 600; }
+.restart-btn { align-self: flex-start; padding: 8px 0; border: 0; background: none; color: #805e28; font-weight: 800; cursor: pointer; }
+.restart-btn:hover { text-decoration: underline; }
+
+/* Вопрос для класса */
+.pause-cloud { position: fixed; right: 24px; bottom: 86px; z-index: 30; max-width: 340px; padding: 18px 20px; border: 1px solid #c7c3b8; border-radius: 16px; background: #fffefa; box-shadow: 0 8px 24px #20344b22; }
+.pause-cloud b { display: block; color: #805e28; font: 700 12px var(--font-mono); text-transform: uppercase; }
+.pause-cloud p { margin-top: 8px; font-size: 19px; line-height: 1.4; font-weight: 700; }
+.pause-cloud .flower { display: flex; align-items: center; gap: 10px; margin-top: 10px; }
+.pause-cloud .flower svg { width: 24px; height: 24px; }
+.pause-cloud .skip { margin-top: 10px; padding: 7px 12px; border: 1px solid #aebbbd; border-radius: 999px; background: #fffefa; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .dots { display: none; }
+  .cover-copy, .fest-copy, .recap-heading, .map-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cover-copy .refrain, .fest-hook { padding: 0; }
+  .cover-art img, .fest-visual img, .recap-visual img { height: auto; aspect-ratio: 16 / 9; }
+  .globe-stage { height: min(65vw, 480px); }
+  .map-layout { gap: 24px; }
+}
+@media (max-width: 520px) {
+  main { padding-left: 18px; padding-right: 18px; }
+  .discovery-scenes { gap: 9px; }
+  .discovery-scenes img { aspect-ratio: .85; }
+  .discovery-scenes figcaption { font-size: 13px; overflow-wrap: anywhere; }
+  .pause-cloud { left: 18px; right: 18px; max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }

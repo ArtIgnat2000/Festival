@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf7ef">
+<title>Что такое фестиваль? — презентация для младших школьников</title>
+<!--FONTS-->
+<style>
+<!--CSS-->
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><i class="brand-mark"></i>Что такое фестиваль?</div>
+  <nav class="dots" id="dots" aria-label="Слайды"></nav>
+</header>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<main id="deck">
+
+  <!-- s00 Афиша -->
+  <section class="slide active" id="s-poster" data-title="Афиша">
+    <div class="cover-card">
+      <div class="cover-copy">
+        <div class="cover-heading">
+          <p class="cover-label">Праздники мира</p>
+          <h1 class="cover-title">Фестиваль<span aria-hidden="true">!</span></h1>
+        </div>
+        <p class="refrain">Фестиваль — это когда целая страна выходит на улицу радоваться вместе</p>
+      </div>
+      <figure class="cover-art">
+        <img src="<!--COVER_IMG-->" alt="Дети и взрослые танцуют на празднике среди фонарей и разноцветных красок">
+      </figure>
+      <p class="cover-age">Проект Виктора Игнатьева 4Б</p>
+    </div>
+  </section>
+
+  <!-- Одно короткое объяснение перед путешествием -->
+  <section class="slide" id="s-word" data-title="Что такое фестиваль?">
+    <div class="discovery">
+      <p class="eyebrow">Посмотрим вместе</p>
+      <h2>Что объединяет эти праздники?</h2>
+      <div class="discovery-scenes">
+        <figure><img src="<!--INTRO_HOLI-->" alt="Праздник красок в Индии"><figcaption>Краски</figcaption></figure>
+        <figure><img src="<!--INTRO_RIO-->" alt="Танцоры на карнавале в Рио"><figcaption>Танцы</figcaption></figure>
+        <figure><img src="<!--INTRO_LANTERNS-->" alt="Светящиеся фонари в ночном небе"><figcaption>Фонари</figcaption></figure>
+      </div>
+      <p class="discovery-answer">Все они — фестивали!</p>
+    </div>
+  </section>
+
+  <!-- s04 Карта -->
+  <section class="slide" id="s-map" data-title="Карта фестивалей">
+    <div class="map-layout">
+      <div>
+        <p class="eyebrow">Карта</p>
+        <h2>Фестивали мира</h2>
+        <p class="globe-hint">Вращайте глобус и выбирайте фестиваль.</p>
+        <div class="globe-legend" id="globeLegend"></div>
+      </div>
+      <div class="globe-panel">
+        <div class="globe-stage" data-globe="main" aria-label="Интерактивный глобус Земли с точками фестивалей">
+          <div class="globe-canvas" aria-hidden="true"></div>
+          <div class="globe-labels"></div>
+          <div class="globe-controls" role="group" aria-label="Управление глобусом">
+            <button type="button" data-globe-action="zoom-in" aria-label="Приблизить глобус" title="Приблизить">+</button>
+            <button type="button" data-globe-action="zoom-out" aria-label="Отдалить глобус" title="Отдалить">−</button>
+            <button type="button" data-globe-action="reset" aria-label="Вернуть вид" title="Вернуть вид">↻</button>
+          </div>
+          <div class="globe-status" aria-live="polite">Загрузка глобуса…</div>
+        </div>
+        <p class="mono-note" style="margin-top:10px">Текстура: NASA Blue Marble</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- s16 Что запомнить -->
+  <section class="slide" id="s-recap" data-title="Что запомнить">
+    <div class="recap-layout">
+      <div class="recap-heading">
+        <div><p class="eyebrow">До новых встреч!</p><h2>Радоваться вместе — здорово!</h2></div>
+        <p class="recap-question">Какой фестиваль запомнился тебе?</p>
+      </div>
+      <figure class="recap-visual"><img src="<!--FINALE_IMG-->" alt="Дети и взрослые празднуют вместе" loading="lazy" decoding="async"></figure>
+      <p class="refrain">Фестиваль — это когда целая страна выходит на улицу радоваться вместе</p>
+      <button class="restart-btn" type="button" id="restartBtn">Начать сначала ↺</button>
+    </div>
+  </section>
+</main>
+
+<div class="pause-cloud" id="pauseCloud" hidden>
+  <b>Вопрос для класса</b>
+  <p id="pauseText"></p>
+  <div class="flower">
+    <svg viewBox="0 0 24 24" fill="none" stroke="#f1453d" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="2.4"/><path d="M12 2.5c1.6 2 1.6 4.5 0 6.5-1.6-2-1.6-4.5 0-6.5zM12 21.5c-1.6-2-1.6-4.5 0-6.5 1.6 2 1.6 4.5 0 6.5zM2.5 12c2-1.6 4.5-1.6 6.5 0-2 1.6-4.5 1.6-6.5 0zM21.5 12c-2 1.6-4.5 1.6-6.5 0 2-1.6 4.5-1.6 6.5 0z"/></svg>
+    <span class="mono-note">Подумай 20 секунд</span>
+  </div>
+  <button class="skip" id="pauseSkip" type="button">Пропустить</button>
+</div>
+
+<nav class="controls" aria-label="Управление презентацией">
+  <button class="control" id="previousSlide" aria-label="Предыдущий слайд" title="Назад (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+  <span class="counter" id="counter">1 / 10</span>
+  <button class="control" id="nextSlide" aria-label="Следующий слайд" title="Вперёд (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+  <span class="toolbar-divider" aria-hidden="true"></span>
+  <button class="control" id="fullscreenBtn" aria-label="Полноэкранный режим" title="Полный экран (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+</nav>
+
+<script>
+<!--DATA-->
+</script>
+<script type="text/plain" id="src-three-core">
+<!--THREE_CORE-->
+</script>
+<script type="text/plain" id="src-three-mod">
+<!--THREE_MOD-->
+</script>
+<script>
+/* Бутстрап глобуса: Three.js встроен как текст, грузится через blob-URL (работает офлайн и с file://) */
+window.__EARTH_TEXTURE__ = "<!--EARTH-->";
+(function () {
+  function boot() {
+    try {
+      var coreURL = URL.createObjectURL(new Blob([document.getElementById("src-three-core").textContent], { type: "text/javascript" }));
+      var modSrc = document.getElementById("src-three-mod").textContent.split("./three.core.js").join(coreURL);
+      var modURL = URL.createObjectURL(new Blob([modSrc], { type: "text/javascript" }));
+      import(modURL).then(function (THREE) {
+        window.__THREE__ = THREE;
+        window.dispatchEvent(new Event("three:ready"));
+      }).catch(function (err) {
+        console.error("Three.js не загрузился", err);
+        var st = document.querySelector(".globe-status");
+        if (st) st.textContent = "Глобус недоступен офлайн";
+      });
+    } catch (err) { console.error(err); }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
+  else boot();
+})();
+</script>
+<script>
+<!--GLOBE-->
+</script>
+<script>
+<!--APP-->
+</script>
+</body>
+</html>
