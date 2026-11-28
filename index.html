@@ -40,10 +40,10 @@
 [hidden] { display: none !important; }
 html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
 body { font-family: var(--font-text); overflow: hidden; }
-h1, h2, p, figure { margin: 0; }
+h1, h2, h3, p, figure { margin: 0; }
 button { font: inherit; color: inherit; }
 button:focus-visible { outline: 3px solid #567ca0; outline-offset: 3px; }
-h1, h2 { font-family: var(--font-display); font-weight: 700; line-height: 1.14; letter-spacing: -.035em; overflow-wrap: anywhere; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.14; letter-spacing: -.035em; overflow-wrap: anywhere; }
 h2 { font-size: clamp(30px, 3.5vw, 48px); }
 .eyebrow { margin-bottom: 10px; color: #805e28; font: 700 12px var(--font-mono); letter-spacing: .11em; text-transform: uppercase; }
 
@@ -82,6 +82,22 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 .cover-art, .fest-visual, .recap-visual { position: relative; width: 100%; overflow: hidden; border-radius: 16px; background: #e7e4d9; }
 .cover-art img, .fest-visual img, .recap-visual img { display: block; width: 100%; height: clamp(250px, 45vh, 520px); object-fit: cover; object-position: center; }
 .cover-age { color: var(--muted); font-size: 14px; font-weight: 600; text-align: right; }
+
+/* Точное определение (слайд 2) */
+.def-layout { width: 100%; display: flex; flex-direction: column; gap: clamp(16px, 2.2vw, 26px); }
+.def-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; }
+.def-origin { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fffefa; color: #805e28; font: 700 12px var(--font-mono); }
+.def-card { padding: clamp(20px, 2.5vw, 30px) clamp(22px, 3vw, 36px); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 18px; background: #fffefa; }
+.def-lead { font-size: clamp(19px, 2vw, 26px); font-weight: 700; line-height: 1.4; color: var(--ink); }
+.def-lead strong { color: #805e28; font-weight: 800; }
+.def-detail { margin-top: 12px; max-width: 960px; color: var(--muted); font-size: clamp(15px, 1.4vw, 19px); font-weight: 600; line-height: 1.48; }
+.def-signs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 20px); }
+.def-sign { min-width: 0; padding: clamp(16px, 1.9vw, 22px); border: 1px solid var(--line); border-radius: 16px; background: #fffefa; display: flex; flex-direction: column; gap: 10px; }
+.def-sign-head { display: flex; align-items: center; gap: 12px; }
+.def-sign-icon { width: 38px; height: 38px; flex: none; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: var(--sign-bg, #f0e8d7); color: var(--sign-fg, #805e28); }
+.def-sign-icon svg { width: 20px; height: 20px; }
+.def-sign h3 { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.22; letter-spacing: -.02em; }
+.def-sign p { color: var(--muted); font-size: clamp(14px, 1.15vw, 16px); font-weight: 600; line-height: 1.42; }
 
 /* Знакомство — три истории и один вопрос. */
 .discovery { width: 100%; }
@@ -146,6 +162,7 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 @media (max-width: 900px) {
   .dots { display: none; }
   .cover-copy, .fest-copy, .recap-heading, .map-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .def-signs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cover-copy .refrain, .fest-hook { padding: 0; }
   .cover-art img, .fest-visual img, .recap-visual img { height: auto; aspect-ratio: 16 / 9; }
   .globe-stage { height: min(65vw, 480px); }
@@ -153,6 +170,8 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 }
 @media (max-width: 520px) {
   main { padding-left: 18px; padding-right: 18px; }
+  .def-signs { grid-template-columns: minmax(0, 1fr); }
+  .def-origin { font-size: 11px; }
   .discovery-scenes { gap: 9px; }
   .discovery-scenes img { aspect-ratio: .85; }
   .discovery-scenes figcaption { font-size: 13px; overflow-wrap: anywhere; }
@@ -187,8 +206,13 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
     </div>
   </section>
 
+  <!-- s01 Точное определение -->
+  <section class="slide" id="s-definition" data-title="Что такое фестиваль?">
+    <div class="def-layout" id="defRoot"></div>
+  </section>
+
   <!-- Одно короткое объяснение перед путешествием -->
-  <section class="slide" id="s-word" data-title="Что такое фестиваль?">
+  <section class="slide" id="s-word" data-title="Что объединяет праздники?">
     <div class="discovery">
       <p class="eyebrow">Посмотрим вместе</p>
       <h2>Что объединяет эти праздники?</h2>
@@ -252,7 +276,7 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 
 <nav class="controls" aria-label="Управление презентацией">
   <button class="control" id="previousSlide" aria-label="Предыдущий слайд" title="Назад (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
-  <span class="counter" id="counter">1 / 10</span>
+  <span class="counter" id="counter">1 / 11</span>
   <button class="control" id="nextSlide" aria-label="Следующий слайд" title="Вперёд (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
   <span class="toolbar-divider" aria-hidden="true"></span>
   <button class="control" id="fullscreenBtn" aria-label="Полноэкранный режим" title="Полный экран (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -266,36 +290,45 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 window.FESTIVAL_DATA = {
   lang: "ru",
   refrain: "Фестиваль — это когда целая страна выходит на улицу радоваться вместе",
+  definitionEyebrow: "Определение",
+  definitionTitle: "Что такое фестиваль?",
+  definitionOrigin: "от лат. festivus — «праздничный, весёлый»",
   definition:
-    "Фестиваль — это большой праздник, на который собираются очень много людей. Он повторяется из года в год. К нему готовятся. На нём всегда есть чем заняться.",
+    "Фестиваль — это большой общий праздник, посвящённый одной главной теме: музыке, танцам, краскам, еде или народной традиции.",
+  definitionDetail:
+    "В отличие от домашнего праздника, на фестиваль приходят все — и участники, и зрители. У него есть праздничная программа для всех гостей, и он повторяется из года в год.",
   signs: [
     {
+      id: "theme",
+      title: "Главная тема",
+      text: "Посвящён одному событию: музыке, краскам, танцам, еде или встрече весны.",
+      icon: "theme",
+      color: "#9A5B00",
+      colorSoft: "#FFE9C2",
+    },
+    {
       id: "people",
-      title: "Люди",
-      text: "Приходят все: дети, мамы, папы, бабушки и дедушки.",
-      icon: "users",
-      color: "#F1453D",
+      title: "Много людей",
+      text: "На улицу или площадь приходят все: дети и взрослые, местные жители и гости.",
+      icon: "people",
+      color: "#B42318",
+      colorSoft: "#FFD9D6",
     },
     {
-      id: "joy",
-      title: "Радость",
-      text: "Смеются, танцуют, хлопают и обнимаются.",
-      icon: "party",
-      color: "#FFB020",
-    },
-    {
-      id: "color",
-      title: "Цвет и музыка",
-      text: "Яркие костюмы, песни, барабаны, огни.",
-      icon: "music",
-      color: "#2FA8F5",
+      id: "program",
+      title: "Общая программа",
+      text: "Заранее готовят выступления, парады, конкурсы, игры и угощения.",
+      icon: "program",
+      color: "#0B63A6",
+      colorSoft: "#D6EEFD",
     },
     {
       id: "year",
       title: "Каждый год",
-      text: "Многие фестивали возвращаются каждый год.",
-      icon: "repeat",
-      color: "#22B573",
+      text: "Проходит в своё время — праздник возвращается из года в год.",
+      icon: "year",
+      color: "#117A4B",
+      colorSoft: "#D3F2E3",
     },
   ],
   tokens: [
@@ -81328,6 +81361,92 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
   var dots = document.getElementById("dots");
   var current = 0;
   var globeStarted = false;
+
+  /* Слайд 2: точное определение фестиваля */
+  var SIGN_ICONS = {
+    theme: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
+    people: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',
+    program: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>',
+    year: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>'
+  };
+
+  function renderDefinitionSlide() {
+    var root = document.getElementById("defRoot");
+    if (!root) return;
+
+    var header = document.createElement("div");
+    header.className = "def-header";
+    var titleWrap = document.createElement("div");
+    var eyebrow = document.createElement("p");
+    eyebrow.className = "eyebrow";
+    eyebrow.textContent = D.definitionEyebrow || "Определение";
+    var h2 = document.createElement("h2");
+    h2.textContent = D.definitionTitle || "Что такое фестиваль?";
+    titleWrap.appendChild(eyebrow);
+    titleWrap.appendChild(h2);
+    header.appendChild(titleWrap);
+
+    if (D.definitionOrigin) {
+      var origin = document.createElement("p");
+      origin.className = "def-origin";
+      origin.textContent = D.definitionOrigin;
+      header.appendChild(origin);
+    }
+    root.appendChild(header);
+
+    var card = document.createElement("div");
+    card.className = "def-card";
+    var lead = document.createElement("p");
+    lead.className = "def-lead";
+    var sep = " — ";
+    var dashIdx = (D.definition || "").indexOf(sep);
+    if (dashIdx > 0) {
+      var term = document.createElement("strong");
+      term.textContent = D.definition.slice(0, dashIdx);
+      lead.appendChild(term);
+      lead.appendChild(document.createTextNode(D.definition.slice(dashIdx)));
+    } else {
+      lead.textContent = D.definition || "";
+    }
+    card.appendChild(lead);
+
+    if (D.definitionDetail) {
+      var detail = document.createElement("p");
+      detail.className = "def-detail";
+      detail.textContent = D.definitionDetail;
+      card.appendChild(detail);
+    }
+    root.appendChild(card);
+
+    if (D.signs && D.signs.length) {
+      var grid = document.createElement("div");
+      grid.className = "def-signs";
+      D.signs.forEach(function (s) {
+        var item = document.createElement("article");
+        item.className = "def-sign";
+        var itemHead = document.createElement("div");
+        itemHead.className = "def-sign-head";
+        var iconBox = document.createElement("span");
+        iconBox.className = "def-sign-icon";
+        if (s.colorSoft) iconBox.style.setProperty("--sign-bg", s.colorSoft);
+        if (s.color) iconBox.style.setProperty("--sign-fg", s.color);
+        iconBox.innerHTML = SIGN_ICONS[s.icon] || SIGN_ICONS.theme;
+        var h3 = document.createElement("h3");
+        h3.textContent = s.title;
+        itemHead.appendChild(iconBox);
+        itemHead.appendChild(h3);
+
+        var p = document.createElement("p");
+        p.textContent = s.text;
+        item.appendChild(itemHead);
+        item.appendChild(p);
+        grid.appendChild(item);
+      });
+      root.appendChild(grid);
+    }
+  }
+  renderDefinitionSlide();
+
   /* Фестивальные слайды */
   function festivalSlide(f, index) {
     var section = document.createElement("section");

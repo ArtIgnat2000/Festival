@@ -14,10 +14,10 @@
 [hidden] { display: none !important; }
 html, body { margin: 0; min-height: 100%; background: var(--paper); color: var(--ink); }
 body { font-family: var(--font-text); overflow: hidden; }
-h1, h2, p, figure { margin: 0; }
+h1, h2, h3, p, figure { margin: 0; }
 button { font: inherit; color: inherit; }
 button:focus-visible { outline: 3px solid #567ca0; outline-offset: 3px; }
-h1, h2 { font-family: var(--font-display); font-weight: 700; line-height: 1.14; letter-spacing: -.035em; overflow-wrap: anywhere; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; line-height: 1.14; letter-spacing: -.035em; overflow-wrap: anywhere; }
 h2 { font-size: clamp(30px, 3.5vw, 48px); }
 .eyebrow { margin-bottom: 10px; color: #805e28; font: 700 12px var(--font-mono); letter-spacing: .11em; text-transform: uppercase; }
 
@@ -56,6 +56,22 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 .cover-art, .fest-visual, .recap-visual { position: relative; width: 100%; overflow: hidden; border-radius: 16px; background: #e7e4d9; }
 .cover-art img, .fest-visual img, .recap-visual img { display: block; width: 100%; height: clamp(250px, 45vh, 520px); object-fit: cover; object-position: center; }
 .cover-age { color: var(--muted); font-size: 14px; font-weight: 600; text-align: right; }
+
+/* Точное определение (слайд 2) */
+.def-layout { width: 100%; display: flex; flex-direction: column; gap: clamp(16px, 2.2vw, 26px); }
+.def-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px 24px; }
+.def-origin { padding: 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: #fffefa; color: #805e28; font: 700 12px var(--font-mono); }
+.def-card { padding: clamp(20px, 2.5vw, 30px) clamp(22px, 3vw, 36px); border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 18px; background: #fffefa; }
+.def-lead { font-size: clamp(19px, 2vw, 26px); font-weight: 700; line-height: 1.4; color: var(--ink); }
+.def-lead strong { color: #805e28; font-weight: 800; }
+.def-detail { margin-top: 12px; max-width: 960px; color: var(--muted); font-size: clamp(15px, 1.4vw, 19px); font-weight: 600; line-height: 1.48; }
+.def-signs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 20px); }
+.def-sign { min-width: 0; padding: clamp(16px, 1.9vw, 22px); border: 1px solid var(--line); border-radius: 16px; background: #fffefa; display: flex; flex-direction: column; gap: 10px; }
+.def-sign-head { display: flex; align-items: center; gap: 12px; }
+.def-sign-icon { width: 38px; height: 38px; flex: none; border-radius: 11px; display: inline-flex; align-items: center; justify-content: center; background: var(--sign-bg, #f0e8d7); color: var(--sign-fg, #805e28); }
+.def-sign-icon svg { width: 20px; height: 20px; }
+.def-sign h3 { font-size: clamp(15px, 1.25vw, 18px); line-height: 1.22; letter-spacing: -.02em; }
+.def-sign p { color: var(--muted); font-size: clamp(14px, 1.15vw, 16px); font-weight: 600; line-height: 1.42; }
 
 /* Знакомство — три истории и один вопрос. */
 .discovery { width: 100%; }
@@ -120,6 +136,7 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 @media (max-width: 900px) {
   .dots { display: none; }
   .cover-copy, .fest-copy, .recap-heading, .map-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .def-signs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cover-copy .refrain, .fest-hook { padding: 0; }
   .cover-art img, .fest-visual img, .recap-visual img { height: auto; aspect-ratio: 16 / 9; }
   .globe-stage { height: min(65vw, 480px); }
@@ -127,6 +144,8 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 }
 @media (max-width: 520px) {
   main { padding-left: 18px; padding-right: 18px; }
+  .def-signs { grid-template-columns: minmax(0, 1fr); }
+  .def-origin { font-size: 11px; }
   .discovery-scenes { gap: 9px; }
   .discovery-scenes img { aspect-ratio: .85; }
   .discovery-scenes figcaption { font-size: 13px; overflow-wrap: anywhere; }
