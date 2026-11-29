@@ -43,7 +43,6 @@
 
   window.FESTIVAL_DATA = {
     lang: "ru",
-    refrain: "Фестиваль — это когда целая страна выходит на улицу радоваться вместе",
     definitionEyebrow: "Определение",
     definitionTitle: "Что такое фестиваль?",
     definitionOrigin: "от лат. festivus — «праздничный, весёлый»",

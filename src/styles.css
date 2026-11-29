@@ -63,12 +63,11 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 /* Обложка */
 .cover-card, .festival-layout, .recap-layout { width: 100%; }
 .cover-card { display: flex; flex-direction: column; gap: 14px; }
-.cover-copy { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: end; }
+.cover-copy { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: end; }
 .cover-heading { min-width: 0; }
 .cover-label { margin-bottom: 10px; color: #805e28; font: 700 12px var(--font-mono); letter-spacing: .11em; text-transform: uppercase; }
 .cover-title { font-size: clamp(32px, 4.1vw, 58px); }
 .cover-title span { color: #a57630; }
-.cover-copy .refrain { max-width: 590px; padding-bottom: 3px; color: var(--muted); font-size: clamp(17px, 1.7vw, 22px); font-weight: 600; line-height: 1.4; }
 .cover-art, .fest-visual, .recap-visual { position: relative; width: 100%; overflow: hidden; border-radius: 16px; background: #e7e4d9; }
 .cover-art img, .fest-visual img, .recap-visual img { display: block; width: 100%; height: clamp(250px, 45vh, 520px); object-fit: cover; object-position: center; }
 .cover-age { color: var(--muted); font-size: 14px; font-weight: 600; text-align: right; }
@@ -204,7 +203,6 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 .recap-heading h2 { font-size: clamp(28px, 3vw, 42px); }
 .recap-question { color: var(--muted); font-size: clamp(19px, 2vw, 25px); font-weight: 700; line-height: 1.35; }
 .recap-visual img { height: clamp(220px, 37vh, 420px); }
-.recap-layout .refrain { color: var(--muted); font-size: clamp(15px, 1.5vw, 19px); line-height: 1.4; font-weight: 600; }
 .restart-btn { align-self: flex-start; padding: 8px 0; border: 0; background: none; color: #805e28; font-weight: 800; cursor: pointer; }
 .restart-btn:hover { text-decoration: underline; }
 
@@ -271,7 +269,7 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
   .discovery > .eyebrow, .discovery > h2 { padding-right: 52px; }
   .cover-copy, .fest-copy, .recap-heading, .map-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .def-signs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .cover-copy .refrain, .fest-hook { padding: 0; }
+  .fest-hook { padding: 0; }
   .cover-art img, .fest-visual img, .recap-visual img { height: auto; aspect-ratio: 16 / 9; }
   .globe-stage { height: min(65vw, 480px); }
   .globe-stage-modal { height: min(56vw, 420px); min-height: 240px; }
