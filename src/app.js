@@ -744,6 +744,12 @@
     var trigger = e.target.closest && e.target.closest('[data-action="open-region-map"]');
     if (trigger) openRegionMap(trigger.dataset.regionKey || "");
   });
+  /* Выпадающий список фестивалей: закрыть кликом вне панели */
+  document.addEventListener("click", function (e) {
+    Array.prototype.forEach.call(document.querySelectorAll(".legend-accordion[open]"), function (d) {
+      if (!d.contains(e.target)) d.open = false;
+    });
+  });
   document.addEventListener("festival:open-point", function (e) {
     var detail = e.detail || {};
     openFestivalViewer(detail.pointId, { filter: detail.filter || activeFilter });
@@ -762,6 +768,9 @@
 
   /* Клавиатура и свайп */
   document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      Array.prototype.forEach.call(document.querySelectorAll(".legend-accordion[open]"), function (d) { d.open = false; });
+    }
     if (viewerModal && viewerModal.classList.contains("open")) {
       if (e.key === "Escape") { e.preventDefault(); closeFestivalViewer(); }
       else if (e.key === "ArrowRight") { e.preventDefault(); stepViewer(1); }
