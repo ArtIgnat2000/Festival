@@ -143,7 +143,6 @@
     <button id="closeViewer" class="modal-close" type="button" aria-label="Закрыть открытку" title="Закрыть (Esc)">×</button>
     <div class="viewer-meta">
       <span class="viewer-place" id="viewerPlace"></span>
-      <span class="viewer-cat" id="viewerCategory"></span>
       <span class="viewer-season mono-note" id="viewerSeason"></span>
       <span class="viewer-counter mono-note" id="viewerCounter" hidden></span>
     </div>
@@ -151,6 +150,7 @@
       <button id="viewerPrev" class="viewer-nav viewer-prev" type="button" aria-label="Предыдущий фестиваль в этой точке" title="Предыдущий (←)">‹</button>
       <figure class="viewer-figure">
         <img id="viewerImage" src="" alt="">
+        <span class="fest-stamp viewer-stamp" id="viewerStamp"><span class="fest-stamp-label">Направление</span><span id="viewerStampText">МУЗЫКА</span></span>
       </figure>
       <button id="viewerNext" class="viewer-nav viewer-next" type="button" aria-label="Следующий фестиваль в этой точке" title="Следующий (→)">›</button>
     </div>
@@ -158,7 +158,7 @@
     <div class="viewer-copy">
       <h2 id="viewerTitle"></h2>
       <p class="viewer-hook" id="viewerHook"></p>
-      <p class="viewer-fact" id="viewerFact"></p>
+      <div class="fest-wow viewer-wow" id="viewerWow"><span class="fest-wow-tag">Вау</span><span class="fest-wow-text" id="viewerFact"></span></div>
     </div>
     <div class="viewer-footer">
       <button id="viewerShowAll" class="viewer-secondary" type="button" hidden></button>

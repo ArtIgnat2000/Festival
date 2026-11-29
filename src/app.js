@@ -306,7 +306,10 @@
   var viewerModal = document.getElementById("festivalViewer");
   var viewerCloseBtn = document.getElementById("closeViewer");
   var viewerPlace = document.getElementById("viewerPlace");
-  var viewerCategory = document.getElementById("viewerCategory");
+  var viewerDialog = viewerModal ? viewerModal.querySelector(".viewer-dialog") : null;
+  var viewerStamp = document.getElementById("viewerStamp");
+  var viewerStampText = document.getElementById("viewerStampText");
+  var viewerWow = document.getElementById("viewerWow");
   var viewerSeason = document.getElementById("viewerSeason");
   var viewerCounter = document.getElementById("viewerCounter");
   var viewerPrev = document.getElementById("viewerPrev");
@@ -458,6 +461,14 @@
   rebuildFilterBar(modalFilters);
   syncFilterUI();
 
+  var CATEGORY_SOFT = {
+    tradition: "#FFE9C2",
+    music: "#D3F2E3",
+    auto: "#FFD9D6",
+    light: "#D9DAF2",
+    food: "#FFD9E8"
+  };
+
   function renderViewerFrame() {
     var pt = viewerState.point;
     var list = viewerState.items;
@@ -466,17 +477,17 @@
     viewerState.index = idx;
     var item = list[idx];
     var catMeta = findCategoryMeta(item.category);
+    var festColor = (catMeta && catMeta.color) || "#aa7a31";
+    var festSoft = (item.category && CATEGORY_SOFT[item.category]) || "#f0e3c7";
+    if (viewerDialog) {
+      viewerDialog.style.setProperty("--fest", festColor);
+      viewerDialog.style.setProperty("--fest-soft", festSoft);
+    }
 
     if (viewerPlace) viewerPlace.textContent = pt.flag + " " + pt.label + ", " + pt.country;
-    if (viewerCategory) {
-      if (catMeta) {
-        viewerCategory.hidden = false;
-        viewerCategory.textContent = catMeta.label;
-        viewerCategory.style.setProperty("--cat-border", catMeta.color || "#aa7a31");
-        viewerCategory.style.setProperty("--cat-bg", "#fffefa");
-      } else {
-        viewerCategory.hidden = true;
-      }
+    if (viewerStamp) {
+      viewerStamp.hidden = !catMeta;
+      if (catMeta && viewerStampText) viewerStampText.textContent = "★ " + String(catMeta.label).toUpperCase();
     }
     if (viewerSeason) viewerSeason.textContent = item.season || "";
 
@@ -510,13 +521,14 @@
     if (viewerImage) {
       viewerImage.src = item.image || "";
       viewerImage.alt = item.alt || item.name;
+      viewerImage.classList.remove("viewer-img-in");
+      void viewerImage.offsetWidth;
+      viewerImage.classList.add("viewer-img-in");
     }
     if (viewerTitle) viewerTitle.textContent = item.name || "";
     if (viewerHook) viewerHook.textContent = item.hook || "";
-    if (viewerFact) {
-      viewerFact.textContent = item.fact || "";
-      viewerFact.hidden = !item.fact;
-    }
+    if (viewerFact) viewerFact.textContent = item.fact || "";
+    if (viewerWow) viewerWow.hidden = !item.fact;
 
     if (viewerOpenSlide) {
       var targetIdx = item.slideId
