@@ -52,13 +52,6 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 .slide.active { display: flex; flex-direction: column; justify-content: center; }
 
 /* Кнопка вызова глобуса на слайдах */
-.slide-actions { position: absolute; z-index: 9; top: 4px; right: 0; display: flex; align-items: center; gap: 8px; }
-.slide-actions .region-map-trigger { display: grid; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid #aebbbd; border-radius: 50%; background: #fffefa; color: var(--ink); box-shadow: 0 2px 10px #20344b14; cursor: pointer; transition: background .18s, border-color .18s; }
-.slide-actions .region-map-trigger:hover { background: #f0e3c7; border-color: var(--gold); }
-.slide-actions .region-map-trigger svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.sr-only { position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; border: 0 !important; }
-.cover-copy, .def-header, .fest-copy, .recap-heading { padding-right: 56px; }
-.discovery > .eyebrow, .discovery > h2 { padding-right: 56px; }
 
 /* Обложка */
 .cover-card, .festival-layout, .recap-layout { width: 100%; }
@@ -263,10 +256,6 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 
 @media (max-width: 900px) {
   .dots { display: none; }
-  .slide-actions { top: 0; }
-  .slide-actions .region-map-trigger { width: 40px; height: 40px; }
-  .cover-copy, .def-header, .fest-copy, .recap-heading { padding-right: 52px; }
-  .discovery > .eyebrow, .discovery > h2 { padding-right: 52px; }
   .cover-copy, .fest-copy, .recap-heading, .map-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .def-signs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fest-hook { padding: 0; }
