@@ -82356,6 +82356,11 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
       camera.updateProjectionMatrix();
     }
     window.addEventListener("resize", resize);
+    /* Сцена может менять высоту без ресайза окна (аккордеон списка, клавиатура, поворот) */
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { resize(); });
+      ro.observe(stage);
+    }
     resize();
 
     var v = new THREE.Vector3();
