@@ -82126,7 +82126,7 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
     var status = stage.querySelector(".globe-status");
     var scene = new THREE.Scene();
     var camera = new THREE.PerspectiveCamera(35, 1, 0.1, 50);
-    camera.position.set(0, 0, 3.15);
+    camera.position.set(0, 0, 4.0);
     var renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -82142,7 +82142,7 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
 
     var DEFAULT_PITCH = 0.72;
     var DEFAULT_YAW = THREE.MathUtils.degToRad(150);
-    var DEFAULT_ZOOM = 3.15;
+    var DEFAULT_ZOOM = 4.0;
 
     var group = new THREE.Group();
     group.rotation.set(DEFAULT_PITCH, DEFAULT_YAW, 0);
@@ -82361,7 +82361,7 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
       if (target) {
         group.rotation.y = THREE.MathUtils.degToRad(-90 - target.lon);
         group.rotation.x = THREE.MathUtils.clamp(THREE.MathUtils.degToRad(target.lat), -1.1, 1.1);
-        zoom = 2.75;
+        zoom = 3.5;
         camera.position.z = zoom;
         resumeSpinAt = performance.now() + 5000;
       } else {
