@@ -134,34 +134,6 @@
     return null;
   }
 
-  /* Кнопка вызова глобуса на всех страницах (как в шаблоне newyeartradition) */
-  var GLOBE_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.3 2.5 3.4 5.5 3.4 9s-1.1 6.5-3.4 9c-2.3-2.5-3.4-5.5-3.4-9S9.7 5.5 12 3Z"/></svg>';
-  slides.forEach(function (slide) {
-    if (slide.id === "s-map") return;
-    var actions = document.createElement("div");
-    actions.className = "slide-actions";
-    actions.setAttribute("role", "group");
-    actions.setAttribute("aria-label", "Действия слайда");
-
-    var fest = findFestival(slide.dataset.festival);
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "region-map-trigger";
-    btn.dataset.action = "open-region-map";
-    if (fest) {
-      btn.dataset.regionKey = fest.id;
-      btn.setAttribute("aria-label", "Показать на глобусе: " + fest.name);
-      btn.title = "Показать на глобусе: " + fest.name;
-    } else {
-      btn.dataset.regionKey = "";
-      btn.setAttribute("aria-label", "Открыть глобус");
-      btn.title = "Открыть глобус";
-    }
-    btn.innerHTML = GLOBE_ICON + '<span class="sr-only">На глобусе</span>';
-    actions.appendChild(btn);
-    slide.appendChild(actions);
-  });
-
   /* ---------- Точки и прогресс ---------- */
   slides.forEach(function (s, i) {
     var b = document.createElement("button");
@@ -200,6 +172,15 @@
       if (n === current) seg.setAttribute("aria-current", "step");
       else seg.removeAttribute("aria-current");
     });
+    /* Кнопка глобуса в нижней панели: на слайде фестиваля ведёт к нему, иначе открывает общий глобус */
+    var globeBtn = document.getElementById("openGlobeBtn");
+    if (globeBtn) {
+      var fest = slides[current].dataset.festival ? findFestival(slides[current].dataset.festival) : null;
+      globeBtn.dataset.regionKey = fest ? fest.id : "";
+      var gLabel = fest ? "Показать на глобусе: " + fest.name : "Открыть глобус";
+      globeBtn.setAttribute("aria-label", gLabel + " (G)");
+      globeBtn.title = gLabel + " (G)";
+    }
   }
 
   /* ---------- Облачки вопросов ---------- */
@@ -802,6 +783,11 @@
     else if (e.key === "f" || e.key === "F" || e.key === "а" || e.key === "А") {
       if (!document.fullscreenElement) document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(function () {});
       else document.exitFullscreen();
+    }
+    else if (e.key === "g" || e.key === "G" || e.key === "п" || e.key === "П") {
+      e.preventDefault();
+      var festKey = slides[current].dataset.festival || "";
+      openRegionMap(festKey);
     }
   });
   var touchX = null;
