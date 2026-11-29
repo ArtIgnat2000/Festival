@@ -134,8 +134,16 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 .filter-chip.is-active { background: #20344b; color: #fffefa; border-color: #20344b; }
 .filter-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--cat-color, var(--gold)); flex: none; }
 .filter-chip.is-active .filter-dot { box-shadow: 0 0 0 1.5px #fffefa99; }
-.globe-count { margin-top: 10px; }
-.globe-legend { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; max-height: 190px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+.globe-legend { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; max-height: 190px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; }
+/* Аккордеон «Список всех фестивалей»: свёрнут по умолчанию, глобусу — всё место */
+.legend-accordion { margin-top: 12px; }
+.legend-summary { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; list-style: none; padding: 8px 14px; border: 1px solid #bec9c7; border-radius: 999px; background: #fffefa; font: 700 13px var(--font-text); color: var(--ink); transition: background .16s; }
+.legend-summary::-webkit-details-marker { display: none; }
+.legend-summary::after { content: "▾"; font-size: 11px; transition: transform .2s; }
+.legend-accordion[open] .legend-summary::after { transform: rotate(180deg); }
+.legend-summary:hover { background: #e8eee9; }
+.legend-summary:focus-visible { outline: 3px solid #567ca0; outline-offset: 2px; }
+.legend-count { font-weight: 400; }
 .globe-legend .chip { padding: 7px 11px; border: 1px solid #bec9c7; border-radius: 999px; background: #fffefa; font-size: 13px; font-weight: 700; cursor: pointer; }
 .globe-legend .chip:hover { background: #e8eee9; }
 .globe-legend .chip.is-selected { background: #f0e3c7; border-color: var(--gold); }
@@ -350,8 +358,10 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
         <h2>Фестивали мира</h2>
         <p class="globe-hint">Выберите направление и нажмите на точку глобуса, чтобы открыть открытки.</p>
         <div class="globe-filters" id="mapFilters" role="group" aria-label="Фильтр по направлениям"></div>
-        <p class="mono-note globe-count" id="mapCount"></p>
-        <div class="globe-legend" id="globeLegend"></div>
+        <details class="legend-accordion" id="legendAccordion">
+          <summary class="legend-summary">Список всех фестивалей <span class="legend-count mono-note" id="legendCount"></span></summary>
+          <div class="globe-legend" id="globeLegend"></div>
+        </details>
       </div>
       <div class="globe-panel">
         <div class="globe-stage" data-globe="main" aria-label="Интерактивный глобус Земли с точками фестивалей">
@@ -417,10 +427,13 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
       </div>
       <div class="globe-status" aria-live="polite">Загрузка глобуса…</div>
     </div>
-    <div class="globe-legend globe-modal-legend" id="modalGlobeLegend"></div>
+    <details class="legend-accordion legend-accordion-modal" id="modalLegendAccordion">
+      <summary class="legend-summary">Список всех фестивалей <span class="legend-count mono-note" id="modalLegendCount"></span></summary>
+      <div class="globe-legend globe-modal-legend" id="modalGlobeLegend"></div>
+    </details>
     <div class="globe-dialog-footer">
       <p class="map-note" id="regionMapNote">Вращайте глобус и нажмите на точку, чтобы открыть открытки.</p>
-      <p class="mono-note" id="modalCount">Текстура: NASA Blue Marble</p>
+      <p class="mono-note">Текстура: NASA Blue Marble</p>
     </div>
   </div>
 </div>
@@ -82786,8 +82799,8 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
   var modalLegend = document.getElementById("modalGlobeLegend");
   var mapFilters = document.getElementById("mapFilters");
   var modalFilters = document.getElementById("modalFilters");
-  var mapCount = document.getElementById("mapCount");
-  var modalCount = document.getElementById("modalCount");
+  var legendCount = document.getElementById("legendCount");
+  var modalLegendCount = document.getElementById("modalLegendCount");
   var mapReturnFocus = null;
   var activeFilter = "all";
   var focusedPointId = null;
@@ -82889,7 +82902,9 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
   function rebuildLegend(container, highlightPointId) {
     if (!container) return;
     container.innerHTML = "";
-    var points = getGlobePoints();
+    var points = getGlobePoints().slice().sort(function (a, b) {
+      return String(a.label).localeCompare(String(b.label), "ru");
+    });
     points.forEach(function (pt) {
       var matching = getPointMatchingItems(pt, activeFilter);
       if (!matching.length) return;
@@ -82922,8 +82937,9 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
         itemCount += m.length;
       }
     });
-    if (mapCount) mapCount.textContent = "Точек на глобусе: " + pointCount + " · Фестивалей: " + itemCount;
-    if (modalCount) modalCount.textContent = "Точек: " + pointCount + " · Фестивалей: " + itemCount + " · NASA Blue Marble";
+    var countText = pointCount + " точек · " + itemCount + " фестивалей";
+    if (legendCount) legendCount.textContent = countText;
+    if (modalLegendCount) modalLegendCount.textContent = countText;
   }
 
   function syncFilterUI() {
@@ -82949,6 +82965,17 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
   rebuildFilterBar(mapFilters);
   rebuildFilterBar(modalFilters);
   syncFilterUI();
+
+  /* Без WebGL список — единственный способ открыть фестивали: раскрываем его сами */
+  function webglAvailable() {
+    try {
+      var c = document.createElement("canvas");
+      return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")));
+    } catch (e) { return false; }
+  }
+  if (!webglAvailable()) {
+    Array.prototype.forEach.call(document.querySelectorAll(".legend-accordion"), function (d) { d.open = true; });
+  }
 
   var CATEGORY_SOFT = {
     tradition: "#FFE9C2",

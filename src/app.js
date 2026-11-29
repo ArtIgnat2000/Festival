@@ -297,8 +297,8 @@
   var modalLegend = document.getElementById("modalGlobeLegend");
   var mapFilters = document.getElementById("mapFilters");
   var modalFilters = document.getElementById("modalFilters");
-  var mapCount = document.getElementById("mapCount");
-  var modalCount = document.getElementById("modalCount");
+  var legendCount = document.getElementById("legendCount");
+  var modalLegendCount = document.getElementById("modalLegendCount");
   var mapReturnFocus = null;
   var activeFilter = "all";
   var focusedPointId = null;
@@ -400,7 +400,9 @@
   function rebuildLegend(container, highlightPointId) {
     if (!container) return;
     container.innerHTML = "";
-    var points = getGlobePoints();
+    var points = getGlobePoints().slice().sort(function (a, b) {
+      return String(a.label).localeCompare(String(b.label), "ru");
+    });
     points.forEach(function (pt) {
       var matching = getPointMatchingItems(pt, activeFilter);
       if (!matching.length) return;
@@ -433,8 +435,9 @@
         itemCount += m.length;
       }
     });
-    if (mapCount) mapCount.textContent = "Точек на глобусе: " + pointCount + " · Фестивалей: " + itemCount;
-    if (modalCount) modalCount.textContent = "Точек: " + pointCount + " · Фестивалей: " + itemCount + " · NASA Blue Marble";
+    var countText = pointCount + " точек · " + itemCount + " фестивалей";
+    if (legendCount) legendCount.textContent = countText;
+    if (modalLegendCount) modalLegendCount.textContent = countText;
   }
 
   function syncFilterUI() {
@@ -460,6 +463,17 @@
   rebuildFilterBar(mapFilters);
   rebuildFilterBar(modalFilters);
   syncFilterUI();
+
+  /* Без WebGL список — единственный способ открыть фестивали: раскрываем его сами */
+  function webglAvailable() {
+    try {
+      var c = document.createElement("canvas");
+      return !!(window.WebGLRenderingContext && (c.getContext("webgl") || c.getContext("experimental-webgl")));
+    } catch (e) { return false; }
+  }
+  if (!webglAvailable()) {
+    Array.prototype.forEach.call(document.querySelectorAll(".legend-accordion"), function (d) { d.open = true; });
+  }
 
   var CATEGORY_SOFT = {
     tradition: "#FFE9C2",
