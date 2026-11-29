@@ -120,6 +120,12 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 /* Глобус и доступная легенда. */
 .map-layout { width: 100%; display: grid; grid-template-columns: minmax(0, .72fr) minmax(0, 1.28fr); gap: clamp(28px, 4vw, 60px); align-items: center; }
 .map-layout > div { min-width: 0; }
+/* Атлас должен целиком помещаться в экран: глобус занимает оставшуюся высоту. */
+#s-map { height: 100%; min-height: 0; }
+#s-map .map-layout { height: 100%; align-items: stretch; }
+#s-map .map-layout > div:first-child { align-self: center; min-width: 0; }
+#s-map .globe-panel { display: flex; flex-direction: column; min-height: 0; }
+#s-map .globe-stage { flex: 1 1 auto; height: auto; min-height: 200px; }
 .map-layout h2 { font-size: clamp(30px, 3vw, 43px); }
 .globe-hint { margin-top: 14px; max-width: 360px; color: var(--muted); font-size: clamp(16px, 1.5vw, 20px); line-height: 1.4; }
 .globe-filters { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
@@ -133,7 +139,7 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 .globe-legend .chip { padding: 7px 11px; border: 1px solid #bec9c7; border-radius: 999px; background: #fffefa; font-size: 13px; font-weight: 700; cursor: pointer; }
 .globe-legend .chip:hover { background: #e8eee9; }
 .globe-legend .chip.is-selected { background: #f0e3c7; border-color: var(--gold); }
-.globe-stage { position: relative; height: min(62vh, 560px); min-height: 310px; border-radius: 22px; background: radial-gradient(circle at center, #e0edf1, #f8f5ed 72%); overflow: hidden; }
+.globe-stage { position: relative; height: min(62vh, 560px); min-height: 310px; border-radius: 22px; background: radial-gradient(circle at center, #e0edf1, #f8f5ed 72%); overflow: hidden; isolation: isolate; }
 .globe-canvas, .globe-labels { position: absolute; inset: 0; }
 .globe-canvas canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
 .globe-canvas canvas:active { cursor: grabbing; }
@@ -233,6 +239,10 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
   .cover-art img, .fest-visual img, .recap-visual img { height: auto; aspect-ratio: 16 / 9; }
   .globe-stage { height: min(65vw, 480px); }
   .globe-stage-modal { height: min(56vw, 420px); min-height: 240px; }
+  #s-map .map-layout { grid-template-rows: auto minmax(0, 1fr); gap: 14px; }
+  #s-map .globe-stage { height: auto; min-height: 180px; }
+  #s-map .globe-legend { max-height: 108px; }
+  #s-map .globe-hint { margin-top: 8px; }
   .map-layout { gap: 24px; }
 }
 @media (max-width: 520px) {
@@ -250,6 +260,10 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
   .viewer-prev { left: 8px; }
   .viewer-next { right: 8px; }
   .viewer-counter { margin-left: 0; }
+}
+@media (max-height: 760px) {
+  #s-map .globe-legend { max-height: 64px; }
+  #s-map .map-layout h2 { font-size: clamp(24px, 4.5vh, 34px); }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; } }
 
