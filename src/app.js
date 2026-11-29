@@ -172,8 +172,16 @@
     dots.appendChild(b);
   });
   var progress = document.getElementById("progress");
-  slides.forEach(function () {
-    progress.appendChild(document.createElement("i"));
+  slides.forEach(function (s, i) {
+    var seg = document.createElement("button");
+    seg.type = "button";
+    seg.className = "progress-seg";
+    seg.dataset.title = s.dataset.title || "Слайд " + (i + 1);
+    seg.dataset.slideIndex = String(i);
+    seg.setAttribute("aria-label", "Слайд " + (i + 1) + ": " + (s.dataset.title || ""));
+    seg.innerHTML = '<i aria-hidden="true"></i>';
+    seg.addEventListener("click", function () { goTo(i); });
+    progress.appendChild(seg);
   });
 
   function updateNavigation() {
@@ -187,7 +195,10 @@
       d.setAttribute("aria-current", n === current ? "step" : "false");
     });
     Array.prototype.forEach.call(progress.children, function (seg, n) {
-      seg.className = n < current ? "done" : n === current ? "now" : "";
+      seg.classList.toggle("done", n < current);
+      seg.classList.toggle("now", n === current);
+      if (n === current) seg.setAttribute("aria-current", "step");
+      else seg.removeAttribute("aria-current");
     });
   }
 
