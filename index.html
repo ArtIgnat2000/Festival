@@ -163,7 +163,6 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 [data-festival="rio"] .fest-visual img { object-position: center 40%; }
 [data-festival="lanterns"] .fest-visual img { object-position: center 45%; }
 [data-festival="maslenitsa"] .fest-visual img { object-position: center 50%; }
-.middle-refrain { margin-top: 14px; color: var(--muted); font-size: clamp(15px, 1.35vw, 18px); font-weight: 600; line-height: 1.4; }
 
 /* Тема фестиваля: цвет именно этого праздника */
 .festival-layout { --fest: var(--gold); --fest-soft: #f0e3c7; }
@@ -1338,8 +1337,8 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
       },
     ],
     pauses: {
-      afterSigns: "А что общего у всех этих праздников?",
-      afterSongkran: "Какой ингредиент выбрал бы ты?",
+      afterSigns: "Вы бывали на фестивале? Каком?",
+      afterSongkran: "Какой фестиваль нравится вам больше и почему?",
     },
   };
 })();
@@ -82602,12 +82601,6 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
         "</figure>" +
         '<p class="fest-wow"><span class="fest-wow-tag">Вау</span><span class="fest-wow-text">' + (f.wow || f.hook) + "</span></p>" +
       "</div>";
-    if (index === D.festivals.length - 1) {
-      var refrain = document.createElement("p");
-      refrain.className = "refrain middle-refrain";
-      refrain.textContent = D.refrain;
-      section.appendChild(refrain);
-    }
     return section;
   }
 

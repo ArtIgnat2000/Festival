@@ -115,12 +115,6 @@
         "</figure>" +
         '<p class="fest-wow"><span class="fest-wow-tag">Вау</span><span class="fest-wow-text">' + (f.wow || f.hook) + "</span></p>" +
       "</div>";
-    if (index === D.festivals.length - 1) {
-      var refrain = document.createElement("p");
-      refrain.className = "refrain middle-refrain";
-      refrain.textContent = D.refrain;
-      section.appendChild(refrain);
-    }
     return section;
   }
 

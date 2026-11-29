@@ -137,7 +137,6 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 [data-festival="rio"] .fest-visual img { object-position: center 40%; }
 [data-festival="lanterns"] .fest-visual img { object-position: center 45%; }
 [data-festival="maslenitsa"] .fest-visual img { object-position: center 50%; }
-.middle-refrain { margin-top: 14px; color: var(--muted); font-size: clamp(15px, 1.35vw, 18px); font-weight: 600; line-height: 1.4; }
 
 /* Тема фестиваля: цвет именно этого праздника */
 .festival-layout { --fest: var(--gold); --fest-soft: #f0e3c7; }
