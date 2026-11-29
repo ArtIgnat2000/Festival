@@ -103,7 +103,7 @@
     section.dataset.festival = f.id;
     section.id = "s-" + f.id;
     section.innerHTML =
-      '<div class="festival-layout">' +
+      '<div class="festival-layout" style="--fest:' + (f.color || "#aa7a31") + ';--fest-soft:' + (f.colorSoft || "#f0e3c7") + '">' +
         '<div class="fest-copy">' +
           '<div class="fest-heading"><p class="fest-country">' + f.flag + " " + f.country + " · " + f.season + "</p>" +
           '<h2 class="fest-name">' + f.name + "</h2></div>" +
@@ -111,7 +111,9 @@
         "</div>" +
         '<figure class="fest-visual">' +
           '<img src="' + f.image + '" alt="' + f.alt + '" loading="lazy" decoding="async">' +
+          '<span class="fest-stamp" aria-hidden="true"><span class="fest-stamp-label">Ингредиент</span>★ ' + (f.ingredient || "") + "</span>" +
         "</figure>" +
+        '<p class="fest-wow"><span class="fest-wow-tag">Вау</span><span class="fest-wow-text">' + (f.wow || f.hook) + "</span></p>" +
       "</div>";
     if (index === D.festivals.length - 1) {
       var refrain = document.createElement("p");
@@ -208,6 +210,59 @@
   function hideCloud() { cloud.hidden = true; clearTimeout(cloudTimer); }
   document.getElementById("pauseSkip").addEventListener("click", hideCloud);
 
+  /* ---------- Конфетти в финале ---------- */
+  function launchConfetti() {
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var canvas = document.createElement("canvas");
+    canvas.className = "confetti-canvas";
+    canvas.setAttribute("aria-hidden", "true");
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext("2d");
+    var W = (canvas.width = window.innerWidth);
+    var H = (canvas.height = window.innerHeight);
+    var colors = ["#E84A8A", "#F1453D", "#22B573", "#3B3F9E", "#FFB020", "#2FA8F5", "#aa7a31", "#fffefa"];
+    var pieces = [];
+    for (var i = 0; i < 170; i++) {
+      pieces.push({
+        x: Math.random() * W,
+        y: -40 - Math.random() * H * 0.45,
+        w: 5 + Math.random() * 7,
+        h: 7 + Math.random() * 10,
+        vy: 1.6 + Math.random() * 2.2,
+        sway: 20 + Math.random() * 46,
+        phase: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.25,
+        rot: Math.random() * Math.PI,
+        color: colors[(Math.random() * colors.length) | 0],
+        circle: Math.random() < 0.25
+      });
+    }
+    var start = performance.now();
+    function tick(now) {
+      var t = (now - start) / 1000;
+      ctx.clearRect(0, 0, W, H);
+      var alive = 0;
+      for (var j = 0; j < pieces.length; j++) {
+        var p = pieces[j];
+        p.y += p.vy + t * 0.8;
+        p.rot += p.spin;
+        if (p.y > H + 30) continue;
+        alive++;
+        var x = p.x + Math.sin(t * 1.6 + p.phase) * p.sway;
+        ctx.save();
+        ctx.translate(x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        if (p.circle) { ctx.beginPath(); ctx.arc(0, 0, p.w * 0.6, 0, Math.PI * 2); ctx.fill(); }
+        else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      }
+      if (alive > 0 && t < 4 && canvas.isConnected) requestAnimationFrame(tick);
+      else if (canvas.isConnected) canvas.remove();
+    }
+    requestAnimationFrame(tick);
+  }
+
   /* ---------- Переход ---------- */
   function goTo(i) {
     var target = Math.max(0, Math.min(slides.length - 1, i));
@@ -219,6 +274,8 @@
     hideCloud();
     var id = slides[current].id;
     if (id === "s-songkran") showCloud(D.pauses.afterSongkran);
+    if (id === "s-definition" && D.pauses && D.pauses.afterSigns) showCloud(D.pauses.afterSigns);
+    if (id === "s-recap") launchConfetti();
     if (id === "s-map" && !globeStarted) {
       globeStarted = true;
       window.startGlobe && window.startGlobe();
