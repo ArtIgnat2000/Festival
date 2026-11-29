@@ -266,6 +266,11 @@
       camera.updateProjectionMatrix();
     }
     window.addEventListener("resize", resize);
+    /* Сцена может менять высоту без ресайза окна (аккордеон списка, клавиатура, поворот) */
+    if (window.ResizeObserver) {
+      var ro = new ResizeObserver(function () { resize(); });
+      ro.observe(stage);
+    }
     resize();
 
     var v = new THREE.Vector3();

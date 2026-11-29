@@ -63,8 +63,10 @@
         <h2>Фестивали мира</h2>
         <p class="globe-hint">Выберите направление и нажмите на точку глобуса, чтобы открыть открытки.</p>
         <div class="globe-filters" id="mapFilters" role="group" aria-label="Фильтр по направлениям"></div>
-        <p class="mono-note globe-count" id="mapCount"></p>
-        <div class="globe-legend" id="globeLegend"></div>
+        <details class="legend-accordion" id="legendAccordion">
+          <summary class="legend-summary">Список всех фестивалей <span class="legend-count mono-note" id="legendCount"></span></summary>
+          <div class="globe-legend" id="globeLegend"></div>
+        </details>
       </div>
       <div class="globe-panel">
         <div class="globe-stage" data-globe="main" aria-label="Интерактивный глобус Земли с точками фестивалей">
@@ -130,10 +132,13 @@
       </div>
       <div class="globe-status" aria-live="polite">Загрузка глобуса…</div>
     </div>
-    <div class="globe-legend globe-modal-legend" id="modalGlobeLegend"></div>
+    <details class="legend-accordion legend-accordion-modal" id="modalLegendAccordion">
+      <summary class="legend-summary">Список всех фестивалей <span class="legend-count mono-note" id="modalLegendCount"></span></summary>
+      <div class="globe-legend globe-modal-legend" id="modalGlobeLegend"></div>
+    </details>
     <div class="globe-dialog-footer">
       <p class="map-note" id="regionMapNote">Вращайте глобус и нажмите на точку, чтобы открыть открытки.</p>
-      <p class="mono-note" id="modalCount">Текстура: NASA Blue Marble</p>
+      <p class="mono-note">Текстура: NASA Blue Marble</p>
     </div>
   </div>
 </div>
