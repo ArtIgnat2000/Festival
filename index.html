@@ -72,6 +72,12 @@ h2 { font-size: clamp(30px, 3.5vw, 48px); }
 .control svg { width: 21px; height: 21px; }
 .counter { min-width: 68px; text-align: center; font: 700 13px var(--font-mono); }
 .toolbar-divider { width: 1px; height: 26px; background: var(--line); }
+.control.playing { background: var(--gold); border-color: var(--gold); color: #3d2c07; } /* озвучка включена */
+
+/* Кнопка озвучки в просмотрщике открыток */
+.viewer-voice { display: inline-flex; align-items: center; gap: 8px; margin-right: auto; }
+.viewer-voice svg { width: 18px; height: 18px; }
+.viewer-voice.playing { background: var(--gold); border-color: var(--gold); color: #3d2c07; }
 
 main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px, 5vw, 72px) 88px; overflow-y: auto; scrollbar-width: thin; }
 .slide { display: none; position: relative; min-height: calc(100svh - 164px); }
@@ -172,6 +178,7 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
 .globe-labels { pointer-events: none; }
 .globe-label { position: absolute; transform: translate(-50%, -130%); pointer-events: auto; white-space: nowrap; padding: 5px 9px; border: 1px solid #aebbbd; border-radius: 999px; background: #fffefaf2; font-size: 11px; font-weight: 800; cursor: pointer; box-shadow: 0 2px 8px #20344b14; }
 .globe-label:hover { background: #f0e3c7; }
+.globe-label.label-below { transform: translate(-50%, 35%); } /* подпись под точкой, когда сверху не помещается */
 .globe-label.is-selected { background: #f0e3c7; border-color: var(--gold); box-shadow: 0 4px 14px #20344b24; z-index: 4; }
 .globe-controls { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 7px; }
 .globe-controls button { width: 40px; height: 40px; border: 1px solid #aebbbd; border-radius: 50%; background: #fffefa; font-size: 20px; cursor: pointer; }
@@ -416,6 +423,7 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
   <button class="control" id="previousSlide" aria-label="Предыдущий слайд" title="Назад (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
   <span class="counter" id="counter">1 / 11</span>
   <button class="control" id="nextSlide" aria-label="Следующий слайд" title="Вперёд (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+  <button class="control" id="voiceBtn" type="button" aria-label="Прослушать озвучку слайда" aria-pressed="false" title="Озвучка слайда"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6l-5 4H4z" fill="currentColor" stroke="none"/><path d="M16.5 9.2a5 5 0 0 1 0 5.6M18.8 6.9a8.5 8.5 0 0 1 0 10.2"/></svg></button>
   <span class="toolbar-divider" aria-hidden="true"></span>
   <button class="control" id="openGlobeBtn" type="button" data-action="open-region-map" data-region-key="" aria-label="Открыть глобус (G)" title="Открыть глобус (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.3 2.5 3.4 5.5 3.4 9s-1.1 6.5-3.4 9c-2.3-2.5-3.4-5.5-3.4-9S9.7 5.5 12 3Z"/></svg></button>
   <button class="control" id="fullscreenBtn" aria-label="Полноэкранный режим" title="Полный экран (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -471,6 +479,7 @@ main { height: 100svh; max-width: 1440px; margin: auto; padding: 76px clamp(20px
       <div class="fest-wow viewer-wow" id="viewerWow"><span class="fest-wow-tag">Вау</span><span class="fest-wow-text" id="viewerFact"></span></div>
     </div>
     <div class="viewer-footer">
+      <button id="viewerVoice" class="viewer-secondary viewer-voice" type="button" data-action="play-viewer-narration" aria-label="Прослушать рассказ об этом фестивале" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6l-5 4H4z" fill="currentColor" stroke="none"/><path d="M16.5 9.2a5 5 0 0 1 0 5.6M18.8 6.9a8.5 8.5 0 0 1 0 10.2"/></svg><span>Рассказ</span></button>
       <button id="viewerShowAll" class="viewer-secondary" type="button" hidden></button>
       <button id="viewerOpenSlide" class="viewer-primary" type="button" hidden>Открыть в презентации →</button>
     </div>
@@ -82263,6 +82272,7 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
             var names = matching.map(function (x) { return x.name; }).join(", ");
             label.title = pt.label + " (" + pt.country + "): " + names;
             label.setAttribute("aria-label", pt.label + ", " + pt.country + " — " + names + ": открыть открытки");
+            label._hw = null; /* текст изменился — ширину пересчитаем при отрисовке */
           }
         }
       });
@@ -82398,8 +82408,24 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
           }
           label.style.display = "";
           projected.copy(v).project(camera);
-          label.style.left = (projected.x + 1) * 0.5 * w + "px";
-          label.style.top = (1 - projected.y) * 0.5 * h + "px";
+          var lx = (projected.x + 1) * 0.5 * w;
+          var ly = (1 - projected.y) * 0.5 * h;
+          /* Держим подпись целиком внутри сцены: у краёв её обрезал overflow: hidden */
+          var halfW = label._hw;
+          if (halfW == null) {
+            halfW = ((label.offsetWidth || 80) / 2) + 6;
+            label._hw = halfW;
+          }
+          var minX = halfW;
+          var maxX = Math.max(w - halfW, halfW);
+          lx = Math.min(Math.max(lx, minX), maxX);
+          var below = ly < 40; /* сверху не помещается — показываем под точкой */
+          if (label._below !== below) {
+            label.classList.toggle("label-below", below);
+            label._below = below;
+          }
+          label.style.left = lx + "px";
+          label.style.top = ly + "px";
           label.style.zIndex = label.classList.contains("is-selected") ? "4" : String(Math.round(v.z * 100));
         });
       }
@@ -82525,6 +82551,49 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
   var dots = document.getElementById("dots");
   var current = 0;
   var globeStarted = false;
+
+  /* ---------- Озвучка слайдов и открыток (как в образце newyeartradition) ---------- */
+  var narration = new Audio();
+  var playingNarration = null;
+  var activeVoiceButton = null;
+
+  function setVoiceButton(button, playing) {
+    if (!button) return;
+    button.classList.toggle("playing", playing);
+    button.setAttribute("aria-pressed", playing ? "true" : "false");
+    button.setAttribute("aria-label", playing ? "Остановить озвучку" : "Прослушать озвучку");
+    button.title = playing ? "Остановить озвучку" : "Прослушать озвучку";
+  }
+  function stopNarration() {
+    narration.pause();
+    try { narration.currentTime = 0; } catch (e) { /* файл ещё не загружен — просто остановить */ }
+    playingNarration = null;
+    setVoiceButton(activeVoiceButton, false);
+    activeVoiceButton = null;
+  }
+  function playAudioFile(key, src, button) {
+    if (playingNarration === key) {
+      stopNarration();
+      return;
+    }
+    stopNarration();
+    playingNarration = key;
+    activeVoiceButton = button || null;
+    narration.src = src;
+    try { narration.currentTime = 0; } catch (e) { /* игнорируем */ }
+    setVoiceButton(activeVoiceButton, true);
+    var played = narration.play();
+    if (played && played.catch) played.catch(function () { stopNarration(); });
+  }
+  function playSlideNarration(id, button) {
+    if (!id) return;
+    playAudioFile("slide-" + id, "audio/narration-" + id + ".mp3", button);
+  }
+  narration.onended = function () {
+    setVoiceButton(activeVoiceButton, false);
+    playingNarration = null;
+    activeVoiceButton = null;
+  };
 
   /* Слайд 2: точное определение фестиваля */
   var SIGN_ICONS = {
@@ -82769,6 +82838,7 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
   function goTo(i) {
     var target = Math.max(0, Math.min(slides.length - 1, i));
     if (target === current) return;
+    stopNarration();
     current = target;
     slides.forEach(function (s, n) { s.classList.toggle("active", n === current); });
     updateNavigation();
@@ -82837,6 +82907,12 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
     ignoreFilter: false,
     returnFocus: null
   };
+
+  function playViewerNarration(button) {
+    var item = viewerState.items[viewerState.index];
+    if (!item) return;
+    playAudioFile("viewer-" + item.id, "audio/viewer-" + item.id + ".mp3", button);
+  }
 
   function getGlobePoints() {
     if (D.globePoints && D.globePoints.length) return D.globePoints;
@@ -82992,6 +83068,7 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
   };
 
   function renderViewerFrame() {
+    stopNarration();
     var pt = viewerState.point;
     var list = viewerState.items;
     if (!pt || !list.length) return;
@@ -83112,6 +83189,7 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
 
   function closeFestivalViewer(opts) {
     if (!viewerModal || !viewerModal.classList.contains("open")) return;
+    stopNarration();
     viewerModal.classList.remove("open");
     viewerModal.hidden = true;
     var shouldRestore = !opts || opts.restoreFocus !== false;
@@ -83248,9 +83326,18 @@ window.__EARTH_TEXTURE__ = "data:image/jpeg;base64,/9j/2wBDAAYEBQYFBAYGBQYHBwYIC
       if (e.target === mapModal) closeRegionMap();
     });
   }
+  var voiceBtn = document.getElementById("voiceBtn");
+  if (voiceBtn) {
+    voiceBtn.addEventListener("click", function () {
+      playSlideNarration(("0" + (current + 1)).slice(-2), voiceBtn);
+    });
+  }
+
   document.addEventListener("click", function (e) {
     var trigger = e.target.closest && e.target.closest('[data-action="open-region-map"]');
     if (trigger) openRegionMap(trigger.dataset.regionKey || "");
+    var vvoice = e.target.closest && e.target.closest('[data-action="play-viewer-narration"]');
+    if (vvoice) playViewerNarration(vvoice);
   });
   /* Выпадающий список фестивалей: закрыть кликом вне панели */
   document.addEventListener("click", function (e) {

@@ -110,6 +110,7 @@
   <button class="control" id="previousSlide" aria-label="Предыдущий слайд" title="Назад (←)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
   <span class="counter" id="counter">1 / 11</span>
   <button class="control" id="nextSlide" aria-label="Следующий слайд" title="Вперёд (→)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+  <button class="control" id="voiceBtn" type="button" aria-label="Прослушать озвучку слайда" aria-pressed="false" title="Озвучка слайда"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6l-5 4H4z" fill="currentColor" stroke="none"/><path d="M16.5 9.2a5 5 0 0 1 0 5.6M18.8 6.9a8.5 8.5 0 0 1 0 10.2"/></svg></button>
   <span class="toolbar-divider" aria-hidden="true"></span>
   <button class="control" id="openGlobeBtn" type="button" data-action="open-region-map" data-region-key="" aria-label="Открыть глобус (G)" title="Открыть глобус (G)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3c2.3 2.5 3.4 5.5 3.4 9s-1.1 6.5-3.4 9c-2.3-2.5-3.4-5.5-3.4-9S9.7 5.5 12 3Z"/></svg></button>
   <button class="control" id="fullscreenBtn" aria-label="Полноэкранный режим" title="Полный экран (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -165,6 +166,7 @@
       <div class="fest-wow viewer-wow" id="viewerWow"><span class="fest-wow-tag">Вау</span><span class="fest-wow-text" id="viewerFact"></span></div>
     </div>
     <div class="viewer-footer">
+      <button id="viewerVoice" class="viewer-secondary viewer-voice" type="button" data-action="play-viewer-narration" aria-label="Прослушать рассказ об этом фестивале" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6l-5 4H4z" fill="currentColor" stroke="none"/><path d="M16.5 9.2a5 5 0 0 1 0 5.6M18.8 6.9a8.5 8.5 0 0 1 0 10.2"/></svg><span>Рассказ</span></button>
       <button id="viewerShowAll" class="viewer-secondary" type="button" hidden></button>
       <button id="viewerOpenSlide" class="viewer-primary" type="button" hidden>Открыть в презентации →</button>
     </div>

@@ -164,6 +164,7 @@
             var names = matching.map(function (x) { return x.name; }).join(", ");
             label.title = pt.label + " (" + pt.country + "): " + names;
             label.setAttribute("aria-label", pt.label + ", " + pt.country + " — " + names + ": открыть открытки");
+            label._hw = null; /* текст изменился — ширину пересчитаем при отрисовке */
           }
         }
       });
@@ -299,8 +300,24 @@
           }
           label.style.display = "";
           projected.copy(v).project(camera);
-          label.style.left = (projected.x + 1) * 0.5 * w + "px";
-          label.style.top = (1 - projected.y) * 0.5 * h + "px";
+          var lx = (projected.x + 1) * 0.5 * w;
+          var ly = (1 - projected.y) * 0.5 * h;
+          /* Держим подпись целиком внутри сцены: у краёв её обрезал overflow: hidden */
+          var halfW = label._hw;
+          if (halfW == null) {
+            halfW = ((label.offsetWidth || 80) / 2) + 6;
+            label._hw = halfW;
+          }
+          var minX = halfW;
+          var maxX = Math.max(w - halfW, halfW);
+          lx = Math.min(Math.max(lx, minX), maxX);
+          var below = ly < 40; /* сверху не помещается — показываем под точкой */
+          if (label._below !== below) {
+            label.classList.toggle("label-below", below);
+            label._below = below;
+          }
+          label.style.left = lx + "px";
+          label.style.top = ly + "px";
           label.style.zIndex = label.classList.contains("is-selected") ? "4" : String(Math.round(v.z * 100));
         });
       }

@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - index.html
+      - audio/**
       - .github/workflows/pages.yml
   workflow_dispatch:
 
@@ -32,6 +33,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp -r audio _site/audio
       - name: Загрузить страницу
         uses: actions/upload-pages-artifact@v3
         with:
