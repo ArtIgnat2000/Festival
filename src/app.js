@@ -10,6 +10,50 @@
   var current = 0;
   var globeStarted = false;
 
+  /* ---------- Озвучка слайдов и открыток (как в образце newyeartradition) ---------- */
+  var SPEAKER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6l-5 4H4z" fill="currentColor" stroke="none"/><path d="M16.5 9.2a5 5 0 0 1 0 5.6M18.8 6.9a8.5 8.5 0 0 1 0 10.2"/></svg>';
+  var narration = new Audio();
+  var playingNarration = null;
+  var activeVoiceButton = null;
+
+  function setVoiceButton(button, playing) {
+    if (!button) return;
+    button.classList.toggle("playing", playing);
+    button.setAttribute("aria-pressed", playing ? "true" : "false");
+    button.setAttribute("aria-label", playing ? "Остановить озвучку" : "Прослушать озвучку");
+    button.title = playing ? "Остановить озвучку" : "Прослушать озвучку";
+  }
+  function stopNarration() {
+    narration.pause();
+    try { narration.currentTime = 0; } catch (e) { /* файл ещё не загружен — просто остановить */ }
+    playingNarration = null;
+    setVoiceButton(activeVoiceButton, false);
+    activeVoiceButton = null;
+  }
+  function playAudioFile(key, src, button) {
+    if (playingNarration === key) {
+      stopNarration();
+      return;
+    }
+    stopNarration();
+    playingNarration = key;
+    activeVoiceButton = button || null;
+    narration.src = src;
+    try { narration.currentTime = 0; } catch (e) { /* игнорируем */ }
+    setVoiceButton(activeVoiceButton, true);
+    var played = narration.play();
+    if (played && played.catch) played.catch(function () { stopNarration(); });
+  }
+  function playSlideNarration(id, button) {
+    if (!id) return;
+    playAudioFile("slide-" + id, "audio/narration-" + id + ".mp3", button);
+  }
+  narration.onended = function () {
+    setVoiceButton(activeVoiceButton, false);
+    playingNarration = null;
+    activeVoiceButton = null;
+  };
+
   /* Слайд 2: точное определение фестиваля */
   var SIGN_ICONS = {
     theme: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',
@@ -125,6 +169,20 @@
     deck.insertBefore(festivalSlide(f, i), finale);
   });
   slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
+
+  /* Кнопка озвучки в правом верхнем углу каждого слайда */
+  slides.forEach(function (slide, i) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "voice-button";
+    btn.dataset.action = "play-narration";
+    btn.dataset.audioId = ("0" + (i + 1)).slice(-2);
+    btn.setAttribute("aria-pressed", "false");
+    btn.setAttribute("aria-label", "Прослушать озвучку слайда");
+    btn.title = "Прослушать озвучку";
+    btn.innerHTML = SPEAKER_SVG + '<span class="voice-button-label">Озвучка</span>';
+    slide.appendChild(btn);
+  });
 
   function findFestival(id) {
     if (!id) return null;
@@ -253,6 +311,7 @@
   function goTo(i) {
     var target = Math.max(0, Math.min(slides.length - 1, i));
     if (target === current) return;
+    stopNarration();
     current = target;
     slides.forEach(function (s, n) { s.classList.toggle("active", n === current); });
     updateNavigation();
@@ -321,6 +380,12 @@
     ignoreFilter: false,
     returnFocus: null
   };
+
+  function playViewerNarration(button) {
+    var item = viewerState.items[viewerState.index];
+    if (!item) return;
+    playAudioFile("viewer-" + item.id, "audio/viewer-" + item.id + ".mp3", button);
+  }
 
   function getGlobePoints() {
     if (D.globePoints && D.globePoints.length) return D.globePoints;
@@ -476,6 +541,7 @@
   };
 
   function renderViewerFrame() {
+    stopNarration();
     var pt = viewerState.point;
     var list = viewerState.items;
     if (!pt || !list.length) return;
@@ -596,6 +662,7 @@
 
   function closeFestivalViewer(opts) {
     if (!viewerModal || !viewerModal.classList.contains("open")) return;
+    stopNarration();
     viewerModal.classList.remove("open");
     viewerModal.hidden = true;
     var shouldRestore = !opts || opts.restoreFocus !== false;
@@ -735,6 +802,10 @@
   document.addEventListener("click", function (e) {
     var trigger = e.target.closest && e.target.closest('[data-action="open-region-map"]');
     if (trigger) openRegionMap(trigger.dataset.regionKey || "");
+    var voice = e.target.closest && e.target.closest('[data-action="play-narration"]');
+    if (voice) playSlideNarration(voice.dataset.audioId, voice);
+    var vvoice = e.target.closest && e.target.closest('[data-action="play-viewer-narration"]');
+    if (vvoice) playViewerNarration(vvoice);
   });
   /* Выпадающий список фестивалей: закрыть кликом вне панели */
   document.addEventListener("click", function (e) {
