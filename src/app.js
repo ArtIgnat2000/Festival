@@ -11,7 +11,6 @@
   var globeStarted = false;
 
   /* ---------- Озвучка слайдов и открыток (как в образце newyeartradition) ---------- */
-  var SPEAKER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v4h4l5 4V6l-5 4H4z" fill="currentColor" stroke="none"/><path d="M16.5 9.2a5 5 0 0 1 0 5.6M18.8 6.9a8.5 8.5 0 0 1 0 10.2"/></svg>';
   var narration = new Audio();
   var playingNarration = null;
   var activeVoiceButton = null;
@@ -169,20 +168,6 @@
     deck.insertBefore(festivalSlide(f, i), finale);
   });
   slides = Array.prototype.slice.call(document.querySelectorAll(".slide"));
-
-  /* Кнопка озвучки в правом верхнем углу каждого слайда */
-  slides.forEach(function (slide, i) {
-    var btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "voice-button";
-    btn.dataset.action = "play-narration";
-    btn.dataset.audioId = ("0" + (i + 1)).slice(-2);
-    btn.setAttribute("aria-pressed", "false");
-    btn.setAttribute("aria-label", "Прослушать озвучку слайда");
-    btn.title = "Прослушать озвучку";
-    btn.innerHTML = SPEAKER_SVG + '<span class="voice-button-label">Озвучка</span>';
-    slide.appendChild(btn);
-  });
 
   function findFestival(id) {
     if (!id) return null;
@@ -799,11 +784,16 @@
       if (e.target === mapModal) closeRegionMap();
     });
   }
+  var voiceBtn = document.getElementById("voiceBtn");
+  if (voiceBtn) {
+    voiceBtn.addEventListener("click", function () {
+      playSlideNarration(("0" + (current + 1)).slice(-2), voiceBtn);
+    });
+  }
+
   document.addEventListener("click", function (e) {
     var trigger = e.target.closest && e.target.closest('[data-action="open-region-map"]');
     if (trigger) openRegionMap(trigger.dataset.regionKey || "");
-    var voice = e.target.closest && e.target.closest('[data-action="play-narration"]');
-    if (voice) playSlideNarration(voice.dataset.audioId, voice);
     var vvoice = e.target.closest && e.target.closest('[data-action="play-viewer-narration"]');
     if (vvoice) playViewerNarration(vvoice);
   });
